@@ -6,7 +6,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 
-TOKEN = "8182365367:AAHy9DIe2FB1SR-PdskmsR9qmMxuRwkwaC4"
+TOKEN = "bot token"
 
 class GradeState(StatesGroup):
     midterm = State()
