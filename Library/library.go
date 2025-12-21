@@ -30,10 +30,12 @@ func (l *Library) BorrowBook(id string) {
 		fmt.Println("Book not found.")
 		return
 	}
+
 	if book.IsBorrowed {
 		fmt.Println("Book already borrowed.")
 		return
 	}
+
 	book.IsBorrowed = true
 	l.Books[id] = book
 	fmt.Println("Book borrowed.")
@@ -45,15 +47,17 @@ func (l *Library) ReturnBook(id string) {
 		fmt.Println("Book not found.")
 		return
 	}
+
 	book.IsBorrowed = false
 	l.Books[id] = book
 	fmt.Println("Book returned.")
 }
 
 func (l *Library) ListAvailableBooks() {
+	fmt.Println("\nAvailable books:")
 	for _, book := range l.Books {
 		if !book.IsBorrowed {
-			fmt.Println(book.Title, "by", book.Author)
+			fmt.Println("-", book.Title, "by", book.Author)
 		}
 	}
 }

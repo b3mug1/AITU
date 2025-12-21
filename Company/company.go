@@ -12,7 +12,7 @@ type FullTimeEmployee struct {
 }
 
 func (f FullTimeEmployee) GetDetails() string {
-	return fmt.Sprintf("Full-time: %s, Salary: %.2f", f.Name, f.Salary)
+	return fmt.Sprintf("Full-time employee: %s, Salary: %.2f", f.Name, f.Salary)
 }
 
 type PartTimeEmployee struct {
@@ -22,7 +22,8 @@ type PartTimeEmployee struct {
 }
 
 func (p PartTimeEmployee) GetDetails() string {
-	return fmt.Sprintf("Part-time: %s, Pay: %.2f", p.Name, float64(p.Hours)*p.Rate)
+	totalPay := float64(p.Hours) * p.Rate
+	return fmt.Sprintf("Part-time employee: %s, Pay: %.2f", p.Name, totalPay)
 }
 
 type Company struct {
@@ -40,16 +41,25 @@ func (c *Company) AddEmployee(id uint64, e Employee) {
 }
 
 func (c *Company) ListEmployees() {
+	fmt.Println("\n--- Company Employees ---")
 	for id, emp := range c.Employees {
-		fmt.Println(id, emp.GetDetails())
+		fmt.Println("ID:", id, "|", emp.GetDetails())
 	}
 }
 
 func RunCompanyDemo() {
 	company := NewCompany()
 
-	company.AddEmployee(1, FullTimeEmployee{"Alice", 5000})
-	company.AddEmployee(2, PartTimeEmployee{"Bob", 80, 20})
+	company.AddEmployee(1, FullTimeEmployee{
+		Name:   "Bekzat",
+		Salary: 5000,
+	})
+
+	company.AddEmployee(2, PartTimeEmployee{
+		Name:  "Murat",
+		Hours: 80,
+		Rate:  20,
+	})
 
 	company.ListEmployees()
 }
