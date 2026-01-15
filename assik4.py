@@ -11,9 +11,6 @@ def lagrange_interpolation(x_points, y_points, x_star):
         result += y_points[i] * Li
 
     return result
-
-
-
 # 2. NEWTON FORWARD INTERPOLATION (Equal spacing)
 
 def newton_forward_interpolation(x, y, x_star):
@@ -168,9 +165,9 @@ if __name__ == "__main__":
     lagrange_val = lagrange_interpolation(x, y, x_star)
     print(f"Lagrange Interpolation           : {lagrange_val:.6f}")
 
-    # 2. Newton Forward Interpolation (use only first 3 equally spaced points)
-    x_fwd = [300, 304, 308]      # equally spaced (h = 4)
-    y_fwd = [2.4771, 2.4829, 2.4887]  # approximate/log data example
+    # 2. Newton Forward Interpolation
+    x_fwd = [300, 304, 308]
+    y_fwd = [2.4771, 2.4829, 2.4887]
 
     newton_fwd_val = newton_forward_interpolation(x_fwd, y_fwd, x_star)
     print(f"Newton Forward Interpolation    : {newton_fwd_val:.6f}")
