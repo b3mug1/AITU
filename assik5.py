@@ -1,6 +1,6 @@
 import numpy as np
 
-# 1. Newton–Cotes (General Closed Formula)
+# 1. Newton–Cotes
 def newton_cotes(f, a, b, n):
     x = np.linspace(a, b, n + 1)
     y = f(x)
@@ -79,7 +79,6 @@ def weddle_rule(f, a, b):
 if __name__ == "__main__":
     f = lambda x: x**2
     a, b = 0, 1
-
     print("Newton–Cotes:", newton_cotes(f, a, b, 4))
     print("Trapezoidal Rule:", trapezoidal_rule(f, a, b, 4))
     print("Simpson's 1/3 Rule:", simpson_one_third(f, a, b, 4))
