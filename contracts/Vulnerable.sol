@@ -12,7 +12,6 @@ contract Vulnerable {
         uint256 bal = balances[msg.sender];
         require(bal > 0, "No balance");
 
-        // ❌ re-entrancy
         (bool ok, ) = msg.sender.call{value: bal}("");
         require(ok, "Transfer failed");
 
