@@ -115,9 +115,10 @@ contract LendingPoolTest is Test {
         vm.stopPrank();
 
         // Artificially inflate debt above liquidation threshold (80% of 1000 = 800).
-        // positions mapping is at slot 1 in LendingPool.
+        // token is immutable and interestRate is constant — neither uses a storage slot.
+        // positions mapping is therefore at slot 0.
         // Position.debt is the second field (index 1) inside the struct.
-        bytes32 baseSlot = keccak256(abi.encode(user, uint256(1)));
+        bytes32 baseSlot = keccak256(abi.encode(user, uint256(0)));
         bytes32 debtSlot  = bytes32(uint256(baseSlot) + 1);
         vm.store(address(pool), debtSlot, bytes32(uint256(850)));
 
