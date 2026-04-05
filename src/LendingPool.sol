@@ -8,7 +8,7 @@ interface IERC20 {
 }
 
 contract LendingPool {
-    IERC20 public token;
+    IERC20 public immutable token;
 
     uint public constant LTV = 75; // 75%
     uint public constant LIQ_THRESHOLD = 80;
@@ -21,7 +21,7 @@ contract LendingPool {
 
     mapping(address => Position) public positions;
 
-    uint public interestRate = 5; // 5% yearly (simplified)
+    uint public constant interestRate = 5; // 5% yearly (simplified)
 
     constructor(address _token) {
         token = IERC20(_token);

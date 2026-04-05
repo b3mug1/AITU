@@ -14,18 +14,16 @@ interface ILPToken {
 }
 
 contract AMM {
-    address public tokenA;
-    address public tokenB;
-    ILPToken public lpToken;
+    address public immutable tokenA;
+    address public immutable tokenB;
+    ILPToken public immutable lpToken;
 
     uint public reserveA;
     uint public reserveB;
 
-    uint constant FEE = 3; // 0.3%
-
-    event LiquidityAdded(address user, uint amountA, uint amountB);
-    event LiquidityRemoved(address user, uint amountA, uint amountB);
-    event Swap(address user, address tokenIn, uint amountIn, uint amountOut);
+    event LiquidityAdded(address indexed user, uint amountA, uint amountB);
+    event LiquidityRemoved(address indexed user, uint amountA, uint amountB);
+    event Swap(address indexed user, address indexed tokenIn, uint amountIn, uint amountOut);
 
     constructor(address _tokenA, address _tokenB, address _lpToken) {
         tokenA = _tokenA;

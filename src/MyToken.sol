@@ -2,9 +2,9 @@
 pragma solidity ^0.8.20;
 
 contract MyToken {
-    string public name = "MyToken";
-    string public symbol = "MTK";
-    uint8 public decimals = 18;
+    string public constant name = "MyToken";
+    string public constant symbol = "MTK";
+    uint8 public constant decimals = 18;
 
     uint256 public totalSupply;
 
