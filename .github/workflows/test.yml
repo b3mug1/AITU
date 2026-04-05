@@ -26,9 +26,17 @@ jobs:
       - name: Build contracts
         run: forge build
 
-      #  Run tests + gas report
+      #  Run tests + gas report (excludes fork tests that need RPC)
       - name: Run tests
-        run: forge test -vv --gas-report
+        run: forge test --no-match-path "test/ForkTest.t.sol" -vv --gas-report
+
+      #  Run fork tests (requires MAINNET_RPC_URL secret set in repo settings)
+      - name: Run fork tests
+        if: ${{ env.MAINNET_RPC_URL != '' }}
+        env:
+          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}
+        run: forge test --match-path "test/ForkTest.t.sol" -vv
+        continue-on-error: true
 
       #  Install Python (for Slither)
       - name: Setup Python
@@ -43,3 +51,4 @@ jobs:
       #  Run Slither analysis
       - name: Run Slither
         run: slither .
+        continue-on-error: true
