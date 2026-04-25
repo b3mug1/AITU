@@ -1,0 +1,60 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: GameItems
+    network: arbitrum-sepolia
+    source:
+      # Replace with your deployed GameItems contract address
+      address: "0x28C71D2714c6BD62Eef6715B846e29404F441b05"
+      abi: GameItems
+      startBlock: 0   # Set to the deployment block for efficiency
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Transfer
+        - BatchTransfer
+        - ItemCrafted
+        - Account
+        - TokenBalance
+      abis:
+        - name: GameItems
+          file: ./abis/GameItems.json
+      eventHandlers:
+        - event: TransferSingle(indexed address,indexed address,indexed address,uint256,uint256)
+          handler: handleTransferSingle
+        - event: TransferBatch(indexed address,indexed address,indexed address,uint256[],uint256[])
+          handler: handleTransferBatch
+        - event: ItemCrafted(indexed address,indexed uint256)
+          handler: handleItemCrafted
+      file: ./src/mapping.ts
+  - kind: ethereum
+    name: Vault
+    network: arbitrum-sepolia
+    source:
+      # Replace with your deployed Vault contract address
+      address: "0xf3370f4411d790dE94B091c092AFe43C7ab20796"
+      abi: Vault
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - VaultDeposit
+        - VaultWithdraw
+        - VaultHarvest
+      abis:
+        - name: Vault
+          file: ./abis/Vault.json
+      eventHandlers:
+        - event: Deposit(indexed address,indexed address,uint256,uint256)
+          handler: handleVaultDeposit
+        - event: Withdraw(indexed address,indexed address,indexed address,uint256,uint256)
+          handler: handleVaultWithdraw
+        - event: Harvested(indexed address,uint256)
+          handler: handleHarvested
+      file: ./src/mapping.ts
