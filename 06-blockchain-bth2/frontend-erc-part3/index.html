@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DApp Token Frontend</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+
+<h1>DApp Token Frontend</h1>
+
+<button id="connectBtn">Connect MetaMask</button>
+<p><strong>Wallet:</strong> <span id="walletAddress">Not connected</span></p>
+
+<section>
+  <h2>ERC-20 Token</h2>
+  <p>Name: <span id="tokenName">-</span></p>
+  <p>Symbol: <span id="tokenSymbol">-</span></p>
+  <p>Balance: <span id="tokenBalance">-</span></p>
+
+  <h3>Transfer Tokens</h3>
+  <input id="erc20To" placeholder="Recipient address" size="45" />
+  <input id="erc20Amount" placeholder="Amount" />
+  <br />
+  <button id="sendBtn">Send</button>
+
+  <p>Tx Hash: <span id="erc20Tx"></span></p>
+</section>
+
+<section>
+  <h2>ERC-721 NFTs</h2>
+  <button id="loadNftsBtn">Load My NFTs</button>
+  <ul id="nftList"></ul>
+</section>
+
+<script src="ethers.umd.min.js"></script>
+<script src="app.js"></script>
+
+
+<script>
+
+  document.getElementById("connectBtn").onclick = () => connectWallet();
+  document.getElementById("sendBtn").onclick = () => transferERC20();
+  document.getElementById("loadNftsBtn").onclick = () => loadNFTs();
+</script>
+
+</body>
+</html>
