@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Foundry
+cache/
+out/
+broadcast/
+
+# Dependencies
+node_modules/
+subgraph/node_modules/
+lib/
+
+# Build artifacts
+artifacts/
+build/
+subgraph/build/
+subgraph/generated/
+
+# Logs
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

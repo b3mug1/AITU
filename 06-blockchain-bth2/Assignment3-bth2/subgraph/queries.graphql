@@ -1,0 +1,167 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Sample GraphQL Queries for the Assignment 3 Subgraph
+# ─────────────────────────────────────────────────────────────────────────────
+# Playground endpoint (after deploying locally or via The Graph Studio):
+#   http://localhost:8000/subgraphs/name/<your-subgraph-name>/graphql
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Query 1: Get all ERC-1155 single transfers ────────────────────────────────
+# Returns the 20 most recent TransferSingle events, ordered by block time.
+
+query GetAllTransfers {
+  transfers(
+    first: 20
+    orderBy: blockTimestamp
+    orderDirection: desc
+  ) {
+    id
+    operator
+    from
+    to
+    tokenId
+    amount
+    blockNumber
+    blockTimestamp
+    transactionHash
+  }
+}
+
+# Expected result (example):
+# {
+#   "data": {
+#     "transfers": [
+#       {
+#         "id": "0xabc...def-0",
+#         "operator": "0xDEPLOYER",
+#         "from": "0x0000000000000000000000000000000000000000",
+#         "to": "0xALICE",
+#         "tokenId": "0",
+#         "amount": "100",
+#         "blockNumber": "12345",
+#         "blockTimestamp": "1713800000",
+#         "transactionHash": "0xabc...def"
+#       }
+#       ...
+#     ]
+#   }
+# }
+
+
+# ── Query 2: Get all crafted items by a specific user ────────────────────────
+# Returns every ItemCrafted event emitted by the given account.
+
+query GetCraftsByUser($user: Bytes!) {
+  itemCrafteds(
+    where: { crafter: $user }
+    orderBy: blockTimestamp
+    orderDirection: asc
+  ) {
+    id
+    crafter
+    itemId
+    blockNumber
+    blockTimestamp
+    transactionHash
+  }
+}
+
+# Variables:
+# { "user": "0xYOUR_ADDRESS_HERE" }
+
+# Expected result (example):
+# {
+#   "data": {
+#     "itemCrafteds": [
+#       {
+#         "id": "0xfed...321-0",
+#         "crafter": "0xALICE",
+#         "itemId": "3",
+#         "blockNumber": "12350",
+#         "blockTimestamp": "1713800300",
+#         "transactionHash": "0xfed...321"
+#       }
+#     ]
+#   }
+# }
+
+
+# ── Query 3: Get total vault liquidity over time ─────────────────────────────
+# Retrieves all deposit events and the running global vault statistics.
+# This lets a frontend reconstruct the cumulative deposited-assets curve.
+
+query GetVaultLiquidityOverTime {
+  vaultDeposits(
+    orderBy: blockTimestamp
+    orderDirection: asc
+  ) {
+    id
+    sender
+    receiver
+    assets
+    shares
+    blockTimestamp
+    transactionHash
+  }
+  vaultStats(id: "global") {
+    totalDeposited
+    totalWithdrawn
+    totalYieldHarvested
+    depositCount
+    withdrawCount
+  }
+}
+
+# Expected result (example):
+# {
+#   "data": {
+#     "vaultDeposits": [
+#       {
+#         "id": "0x111...aaa-1",
+#         "sender": "0xDEPLOYER",
+#         "receiver": "0xDEPLOYER",
+#         "assets": "1000000000000000000000",
+#         "shares": "1000000000000000000000",
+#         "blockTimestamp": "1713800010",
+#         "transactionHash": "0x111...aaa"
+#       }
+#     ],
+#     "vaultStats": {
+#       "totalDeposited": "1000000000000000000000",
+#       "totalWithdrawn": "0",
+#       "totalYieldHarvested": "500000000000000000000",
+#       "depositCount": "1",
+#       "withdrawCount": "0"
+#     }
+#   }
+# }
+
+
+# ── Query 4: Token balances for a specific account ──────────────────────────
+
+query GetAccountBalances($account: String!) {
+  account(id: $account) {
+    address
+    totalCrafts
+    balances {
+      tokenId
+      balance
+      lastUpdatedBlock
+    }
+  }
+}
+
+# Variables:
+# { "account": "0xalice_address_lowercase" }
+
+
+# ── Query 5: All vault harvests ──────────────────────────────────────────────
+
+query GetHarvests {
+  vaultHarvests(orderBy: blockTimestamp, orderDirection: desc) {
+    id
+    harvester
+    yieldAmount
+    blockTimestamp
+    transactionHash
+  }
+}

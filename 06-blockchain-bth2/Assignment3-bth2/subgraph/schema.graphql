@@ -1,0 +1,120 @@
+"""
+Represents a single ERC-1155 TransferSingle event.
+"""
+type Transfer @entity(immutable: true) {
+  id: ID!
+  operator: Bytes!
+  from: Bytes!
+  to: Bytes!
+  tokenId: BigInt!
+  amount: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Represents an ERC-1155 TransferBatch event (multiple token types transferred in one tx).
+"""
+type BatchTransfer @entity(immutable: true) {
+  id: ID!
+  operator: Bytes!
+  from: Bytes!
+  to: Bytes!
+  tokenIds: [BigInt!]!
+  amounts: [BigInt!]!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Fired whenever a player crafts an NFT item.
+"""
+type ItemCrafted @entity(immutable: true) {
+  id: ID!
+  crafter: Bytes!
+  itemId: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Aggregated token balance per (account, tokenId) pair.
+Updated on every transfer.
+"""
+type TokenBalance @entity {
+  id: ID!          # "<account>-<tokenId>"
+  account: Account!
+  tokenId: BigInt!
+  balance: BigInt!
+  lastUpdatedBlock: BigInt!
+}
+
+"""
+Tracks a unique wallet that has ever interacted with the contracts.
+"""
+type Account @entity {
+  id: ID!          # wallet address hex
+  address: Bytes!
+  totalCrafts: BigInt!
+  balances: [TokenBalance!]! @derivedFrom(field: "account")
+}
+
+# ────────────────────────────────────────────────────────────────────────────
+# Vault entities
+# ────────────────────────────────────────────────────────────────────────────
+
+"""
+Records a single deposit into the ERC-4626 Vault.
+"""
+type VaultDeposit @entity(immutable: true) {
+  id: ID!
+  sender: Bytes!
+  receiver: Bytes!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Records a single withdrawal from the ERC-4626 Vault.
+"""
+type VaultWithdraw @entity(immutable: true) {
+  id: ID!
+  sender: Bytes!
+  receiver: Bytes!
+  owner: Bytes!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Records each harvest() call that injects yield into the Vault.
+"""
+type VaultHarvest @entity(immutable: true) {
+  id: ID!
+  harvester: Bytes!
+  yieldAmount: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Aggregated vault statistics (single record keyed "global").
+"""
+type VaultStats @entity {
+  id: ID!               # "global"
+  totalDeposited: BigInt!
+  totalWithdrawn: BigInt!
+  totalYieldHarvested: BigInt!
+  depositCount: BigInt!
+  withdrawCount: BigInt!
+}
